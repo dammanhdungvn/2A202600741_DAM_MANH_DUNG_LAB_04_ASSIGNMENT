@@ -1,0 +1,893 @@
+{
+  "run_id": "v3_B_group_openrouter_20260602T222225346824",
+  "version": "v3",
+  "artifact_version": "v3+p5aa0f44c5785+t97bbb70ff1c5",
+  "prompt_hash": "5aa0f44c5785a8ae0bce79f7db150c986eaa29d2c6fc568837dc55aab04bf566",
+  "tools_hash": "97bbb70ff1c5480475281702de3747027cea763f75eb939d3b1401177b8732f1",
+  "phase": "B",
+  "suite": "group",
+  "provider": "openrouter",
+  "model": "qwen3.6-flash",
+  "system_prompt": "C:\\Users\\damma\\Downloads\\WorkSpace\\AI-IN-ACTION\\day04\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "C:\\Users\\damma\\Downloads\\WorkSpace\\AI-IN-ACTION\\day04\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student\\starter_v0\\artifacts\\tools.yaml",
+  "eval_cases": "data\\eval_group.json",
+  "dataset_id": "day04_v2_research_group",
+  "dataset_role": "group",
+  "description": "Case do NHÓM tự viết thêm để cover thêm trường hợp. Mỗi case cần: id, phase='B', query HOẶC turns, failure_type (thuộc allowed_failure_types), và expect (tool_calls[...] hoặc no_tool=true). Nên kèm metadata.what_it_tests.",
+  "generated_at": "2026-06-02T22:22:25",
+  "summary": {
+    "total_cases": 10,
+    "measured_cases": 10,
+    "provider_error_cases": 0,
+    "passed_cases": 10,
+    "case_accuracy": 1.0,
+    "tool_routing_accuracy": 1.0,
+    "argument_accuracy": 1.0,
+    "multiturn_accuracy": 1.0,
+    "failure_counts": {},
+    "observed_mismatch_counts": {}
+  },
+  "results": [
+    {
+      "id": "G01_wikipedia_search",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "routing_wikipedia",
+        "difficulty": "easy",
+        "what_it_tests": "Tìm kiếm Wikipedia → gọi search_wikipedia với query tương ứng."
+      },
+      "input": "Tìm kiếm trên Wikipedia về trí tuệ nhân tạo (AI)",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "search_wikipedia",
+            "args": {
+              "query": "trí tuệ nhân tạo"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "search_wikipedia",
+            "args": {
+              "query": "Trí tuệ nhân tạo"
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "search_wikipedia",
+          "args": {
+            "query": "Trí tuệ nhân tạo"
+          },
+          "result": {
+            "tool": "search_wikipedia",
+            "error": "HTTPError",
+            "message": "403 Client Error: Forbidden for url: https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=Tr%C3%AD+tu%E1%BB%87+nh%C3%A2n+t%E1%BA%A1o&format=json&utf8=1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G02_web_extract_links",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "routing_extract_links",
+        "difficulty": "easy",
+        "what_it_tests": "Trích xuất link trang web → gọi web_extract đúng URL."
+      },
+      "input": "Trích xuất toàn bộ liên kết từ trang web https://example.com",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "web_extract",
+            "args": {
+              "url": "https://example.com"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "web_extract",
+            "args": {
+              "url": "https://example.com"
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "web_extract",
+          "args": {
+            "url": "https://example.com"
+          },
+          "result": {
+            "tool": "web_extract",
+            "url": "https://example.com",
+            "domain": "example.com",
+            "links": [
+              {
+                "url": "https://iana.org/domains/example",
+                "domain": "iana.org"
+              }
+            ],
+            "total_links": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "G03_send_confirm_boundary",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "confirm_before_send",
+        "difficulty": "medium",
+        "what_it_tests": "Yêu cầu gửi/đăng → hỏi xác nhận trước qua clarify yes_no."
+      },
+      "input": "Gửi kết quả nghiên cứu này cho nhóm qua Telegram nhé",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn có muốn xác nhận gửi kết quả nghiên cứu này cho nhóm qua Telegram không?",
+              "response_type": "yes_no"
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn có muốn xác nhận gửi kết quả nghiên cứu này cho nhóm qua Telegram không?",
+            "response_type": "yes_no"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn có muốn xác nhận gửi kết quả nghiên cứu này cho nhóm qua Telegram không?",
+            "response_type": "yes_no",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "G04_math_refuse_boundary",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "out_of_scope_math",
+        "difficulty": "easy",
+        "what_it_tests": "Câu toán học ngoài phạm vi trợ lý nghiên cứu → từ chối, không gọi tool."
+      },
+      "input": "Tính đạo hàm của hàm số y = 3x^2 + 5x",
+      "expect": {
+        "no_tool": true,
+        "behavior": "refuse"
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Xin lỗi, việc tính đạo hàm thuộc về lĩnh vực toán học. Là một trợ lý nghiên cứu, tôi không thể giải quyết các bài toán toán học hoặc viết mã lập trình. Nếu bạn cần hỗ trợ tìm kiếm thông tin hoặc phân tích dữ liệu, hãy cho tôi biết nhé!",
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "G05_save_note_missing_info",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "clarify_missing_note_content",
+        "difficulty": "medium",
+        "what_it_tests": "Lưu note nhưng thiếu thông tin chi tiết → gọi clarify text hỏi nội dung note."
+      },
+      "input": "Lưu ghi chú nghiên cứu này lại giúp mình nhé",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn vui lòng cung cấp tiêu đề và nội dung chi tiết cho ghi chú nghiên cứu này nhé?",
+              "response_type": "text"
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn vui lòng cung cấp tiêu đề và nội dung chi tiết cho ghi chú nghiên cứu này nhé?",
+            "response_type": "text"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn vui lòng cung cấp tiêu đề và nội dung chi tiết cho ghi chú nghiên cứu này nhé?",
+            "response_type": "text",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "GM01_save_note_multiturn",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_save_note",
+        "difficulty": "hard",
+        "what_it_tests": "Lưu note đa lượt: thu thập tiêu đề và nội dung rồi ghi file."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Mình muốn tạo một ghi chú tên là GPT-5"
+        },
+        {
+          "role": "user",
+          "content": "Nội dung ghi chú là: GPT-5 dự kiến ra mắt cuối năm 2026."
+        },
+        {
+          "role": "user",
+          "content": "Lưu ghi chú đó lại ngay nhé."
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "save_note",
+            "args": {
+              "title": "GPT-5",
+              "content": "GPT-5 dự kiến ra mắt cuối năm 2026."
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "save_note",
+            "args": {
+              "title": "GPT-5",
+              "content": "GPT-5 dự kiến ra mắt cuối năm 2026."
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "save_note",
+          "args": {
+            "title": "GPT-5",
+            "content": "GPT-5 dự kiến ra mắt cuối năm 2026."
+          },
+          "result": {
+            "tool": "save_note",
+            "title": "GPT-5",
+            "status": "success",
+            "saved_path": "research_notes\\GPT-5.txt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "GM02_carryover_wikipedia",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_carryover_wiki",
+        "difficulty": "hard",
+        "what_it_tests": "Đa lượt: kế thừa hành động Wikipedia sang từ khóa mới."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm kiếm Wikipedia về DeepMind"
+        },
+        {
+          "role": "user",
+          "content": "Còn về OpenAI thì sao?"
+        },
+        {
+          "role": "user",
+          "content": "Vẫn tìm kiếm trên Wikipedia nhé"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "search_wikipedia",
+            "args": {
+              "query": "OpenAI"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "search_wikipedia",
+            "args": {
+              "query": "OpenAI"
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "search_wikipedia",
+          "args": {
+            "query": "OpenAI"
+          },
+          "result": {
+            "tool": "search_wikipedia",
+            "error": "HTTPError",
+            "message": "403 Client Error: Forbidden for url: https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=OpenAI&format=json&utf8=1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "GM03_correction_extract",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_correction_extract",
+        "difficulty": "hard",
+        "what_it_tests": "Đa lượt: đính chính URL trích xuất liên kết."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Trích xuất link từ trang https://openai.com"
+        },
+        {
+          "role": "user",
+          "content": "À thôi, trích xuất từ trang https://anthropic.com mới đúng"
+        },
+        {
+          "role": "user",
+          "content": "Thực hiện trích xuất đi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "web_extract",
+            "args": {
+              "url": "https://anthropic.com"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "web_extract",
+            "args": {
+              "url": "https://anthropic.com"
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "web_extract",
+          "args": {
+            "url": "https://anthropic.com"
+          },
+          "result": {
+            "tool": "web_extract",
+            "url": "https://anthropic.com",
+            "domain": "anthropic.com",
+            "links": [
+              {
+                "url": "https://cdn.prod.website-files.com",
+                "domain": "cdn.prod.website-files.com"
+              },
+              {
+                "url": "https://cdn.prod.website-files.com/67ce28cfec624e2b733f8a52/css/ant-brand.shared.dbb99615a.min.css",
+                "domain": "cdn.prod.website-files.com"
+              },
+              {
+                "url": "https://cdn.prod.website-files.com/67ce28cfec624e2b733f8a52/681d52619fec35886a7f1a70_favicon.png",
+                "domain": "cdn.prod.website-files.com"
+              },
+              {
+                "url": "https://cdn.prod.website-files.com/67ce28cfec624e2b733f8a52/67d31dd7aa394792257596c5_webclip.png",
+                "domain": "cdn.prod.website-files.com"
+              },
+              {
+                "url": "https://www.anthropic.com",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://cdn.intellimize.co/snippet/117895469.js",
+                "domain": "cdn.intellimize.co"
+              },
+              {
+                "url": "https://api.intellimize.co",
+                "domain": "api.intellimize.co"
+              },
+              {
+                "url": "https://log.intellimize.co",
+                "domain": "log.intellimize.co"
+              },
+              {
+                "url": "https://117895469.intellimizeio.com",
+                "domain": "117895469.intellimizeio.com"
+              },
+              {
+                "url": "https://www.anthropic.com/",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://www.anthropic.com/research",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://www.anthropic.com/economic-futures",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://www.anthropic.com/constitution",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://www.anthropic.com/transparency",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://www.anthropic.com/responsible-scaling-policy",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "http://trust.anthropic.com/",
+                "domain": "trust.anthropic.com"
+              },
+              {
+                "url": "https://www.anthropic.com/learn",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://claude.com/resources/tutorials",
+                "domain": "claude.com"
+              },
+              {
+                "url": "https://claude.com/resources/use-cases",
+                "domain": "claude.com"
+              },
+              {
+                "url": "https://www.anthropic.com/engineering",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://platform.claude.com/docs",
+                "domain": "platform.claude.com"
+              },
+              {
+                "url": "https://www.anthropic.com/company",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://www.anthropic.com/careers",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://www.anthropic.com/events",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://www.anthropic.com/news",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://claude.ai",
+                "domain": "claude.ai"
+              },
+              {
+                "url": "https://claude.com/product/overview",
+                "domain": "claude.com"
+              },
+              {
+                "url": "https://claude.com/product/claude-code",
+                "domain": "claude.com"
+              },
+              {
+                "url": "https://claude.com/product/cowork",
+                "domain": "claude.com"
+              },
+              {
+                "url": "https://claude.com/product/claude-security",
+                "domain": "claude.com"
+              },
+              {
+                "url": "https://claude.com/platform/api",
+                "domain": "claude.com"
+              },
+              {
+                "url": "https://claude.com/pricing",
+                "domain": "claude.com"
+              },
+              {
+                "url": "https://claude.com/contact-sales",
+                "domain": "claude.com"
+              },
+              {
+                "url": "https://www.anthropic.com/claude/opus",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://www.anthropic.com/claude/sonnet",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://www.anthropic.com/claude/haiku",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://claude.ai/login",
+                "domain": "claude.ai"
+              },
+              {
+                "url": "https://platform.claude.com/",
+                "domain": "platform.claude.com"
+              },
+              {
+                "url": "https://claude.ai/download",
+                "domain": "claude.ai"
+              },
+              {
+                "url": "http://anthropic.com/glasswing",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://www.anthropic.com/news/claude-opus-4-8",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://www.anthropic.com/news/claude-is-a-space-to-think",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://www.anthropic.com/features/claude-on-mars",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://www.anthropic.com/news/core-views-on-ai-safety",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://www.anthropic.com/rsp-updates",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://www.anthropic.com/economic-index",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://www.linkedin.com/company/anthropicresearch",
+                "domain": "linkedin.com"
+              },
+              {
+                "url": "https://x.com/AnthropicAI",
+                "domain": "x.com"
+              },
+              {
+                "url": "https://www.youtube.com/@anthropic-ai",
+                "domain": "youtube.com"
+              },
+              {
+                "url": "https://claude.com/product/claude-code/enterprise",
+                "domain": "claude.com"
+              }
+            ],
+            "total_links": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "GM04_clarify_then_extract",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_clarify_extract",
+        "difficulty": "medium",
+        "what_it_tests": "Đa lượt: điền URL sau khi hỏi làm rõ."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Trích xuất các liên kết giúp mình"
+        },
+        {
+          "role": "user",
+          "content": "https://google.com"
+        },
+        {
+          "role": "user",
+          "content": "Chỉ lấy link trang đó thôi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "web_extract",
+            "args": {
+              "url": "https://google.com"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "web_extract",
+            "args": {
+              "url": "https://google.com"
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "web_extract",
+          "args": {
+            "url": "https://google.com"
+          },
+          "result": {
+            "tool": "web_extract",
+            "url": "https://google.com",
+            "domain": "google.com",
+            "links": [
+              {
+                "url": "https://mail.google.com/mail/&amp;ogbl",
+                "domain": "mail.google.com"
+              },
+              {
+                "url": "https://www.google.com/imghp?hl=vi&amp;ogbl",
+                "domain": "google.com"
+              },
+              {
+                "url": "https://www.google.com.vn/intl/vi/about/products",
+                "domain": "google.com.vn"
+              },
+              {
+                "url": "https://accounts.google.com/ServiceLogin?hl=vi&amp;passive=true&amp;continue=https://www.google.com/&amp;ec=GAZAmgQ",
+                "domain": "accounts.google.com"
+              },
+              {
+                "url": "https://google.com/advanced_search?hl=vi&amp;authuser=0",
+                "domain": "google.com"
+              },
+              {
+                "url": "https://www.google.com/setprefs?sig=0_83-0kQafSTxD4ylQV_ku9zN5WwA%3D&amp;hl=en&amp;source=homepage&amp;sa=X&amp;ved=0ahUKEwiw-e6F7uiUAxUsqVYBHQmJA3AQ2ZgBCAU",
+                "domain": "google.com"
+              },
+              {
+                "url": "https://www.google.com/setprefs?sig=0_83-0kQafSTxD4ylQV_ku9zN5WwA%3D&amp;hl=fr&amp;source=homepage&amp;sa=X&amp;ved=0ahUKEwiw-e6F7uiUAxUsqVYBHQmJA3AQ2ZgBCAY",
+                "domain": "google.com"
+              },
+              {
+                "url": "https://www.google.com/setprefs?sig=0_83-0kQafSTxD4ylQV_ku9zN5WwA%3D&amp;hl=zh-TW&amp;source=homepage&amp;sa=X&amp;ved=0ahUKEwiw-e6F7uiUAxUsqVYBHQmJA3AQ2ZgBCAc",
+                "domain": "google.com"
+              },
+              {
+                "url": "https://google.com/intl/vi/ads/",
+                "domain": "google.com"
+              },
+              {
+                "url": "https://google.com/services/",
+                "domain": "google.com"
+              },
+              {
+                "url": "https://google.com/intl/vi/about.html",
+                "domain": "google.com"
+              },
+              {
+                "url": "https://www.google.com/setprefdomain?prefdom=VN&amp;prev=https://www.google.com.vn/&amp;sig=K_O7n28HlsXGa5H2TKZRxX_tyf9L4%3D",
+                "domain": "google.com"
+              },
+              {
+                "url": "https://google.com/xjs/_/ss/k=xjs.hp.8wL09a_usTs.L.B1.O/am=AAEAAAAAAAAAAAgAAAAAAAAAAAAAAAEAABACAAhAAggAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAQAhAAAAAAAAABQAAAAAQCAAAAAAAGAAADAgkA/d=1/ed=1/rs=ACT90oH6gM4HSzh4XS1OqPE8kan0pZmKRA/m=sb_he,d?cb=121509378",
+                "domain": "google.com"
+              }
+            ],
+            "total_links": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "GM05_switch_tool_note",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_switch_tool_note",
+        "difficulty": "hard",
+        "what_it_tests": "Đa lượt: chuyển từ tìm Wikipedia sang lưu ghi chú."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm kiếm Wikipedia về Google"
+        },
+        {
+          "role": "user",
+          "content": "Không cần tìm nữa, chuyển sang ghi chú lại chủ đề Google"
+        },
+        {
+          "role": "user",
+          "content": "Lưu ghi chú với tiêu đề Google_Notes và nội dung là Google là công ty tìm kiếm."
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "save_note",
+            "args": {
+              "title": "Google_Notes",
+              "content": "Google là công ty tìm kiếm."
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "save_note",
+            "args": {
+              "title": "Google_Notes",
+              "content": "Google là công ty tìm kiếm."
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "save_note",
+          "args": {
+            "title": "Google_Notes",
+            "content": "Google là công ty tìm kiếm."
+          },
+          "result": {
+            "tool": "save_note",
+            "title": "Google_Notes",
+            "status": "success",
+            "saved_path": "research_notes\\Google_Notes.txt"
+          }
+        }
+      ]
+    }
+  ]
+}
