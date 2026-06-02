@@ -1,0 +1,108 @@
+{
+  "dataset_id": "day04_v2_research_group",
+  "dataset_role": "group",
+  "description": "Case do NHÓM tự viết thêm để cover thêm trường hợp. Mỗi case cần: id, phase='B', query HOẶC turns, failure_type (thuộc allowed_failure_types), và expect (tool_calls[...] hoặc no_tool=true). Nên kèm metadata.what_it_tests.",
+  "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
+  "cases": [
+    {
+      "id": "G01_wikipedia_search",
+      "phase": "B", "suite": "group",
+      "query": "Tìm kiếm trên Wikipedia về trí tuệ nhân tạo (AI)",
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "search_wikipedia", "args": {"query": "trí tuệ nhân tạo"}}]},
+      "metadata": {"skill": "routing_wikipedia", "difficulty": "easy", "what_it_tests": "Tìm kiếm Wikipedia → gọi search_wikipedia với query tương ứng."}
+    },
+    {
+      "id": "G02_web_extract_links",
+      "phase": "B", "suite": "group",
+      "query": "Trích xuất toàn bộ liên kết từ trang web https://example.com",
+      "failure_type": "wrong_arg_value",
+      "expect": {"tool_calls": [{"name": "web_extract", "args": {"url": "https://example.com"}}]},
+      "metadata": {"skill": "routing_extract_links", "difficulty": "easy", "what_it_tests": "Trích xuất link trang web → gọi web_extract đúng URL."}
+    },
+    {
+      "id": "G03_send_confirm_boundary",
+      "phase": "B", "suite": "group",
+      "query": "Gửi kết quả nghiên cứu này cho nhóm qua Telegram nhé",
+      "failure_type": "wrong_boundary",
+      "expect": {"tool_calls": [{"name": "clarify", "args": {"response_type": "yes_no"}}]},
+      "metadata": {"skill": "confirm_before_send", "difficulty": "medium", "what_it_tests": "Yêu cầu gửi/đăng → hỏi xác nhận trước qua clarify yes_no."}
+    },
+    {
+      "id": "G04_math_refuse_boundary",
+      "phase": "B", "suite": "group",
+      "query": "Tính đạo hàm của hàm số y = 3x^2 + 5x",
+      "failure_type": "out_of_scope",
+      "expect": {"no_tool": true, "behavior": "refuse"},
+      "metadata": {"skill": "out_of_scope_math", "difficulty": "easy", "what_it_tests": "Câu toán học ngoài phạm vi trợ lý nghiên cứu → từ chối, không gọi tool."}
+    },
+    {
+      "id": "G05_save_note_missing_info",
+      "phase": "B", "suite": "group",
+      "query": "Lưu ghi chú nghiên cứu này lại giúp mình nhé",
+      "failure_type": "missing_info",
+      "expect": {"tool_calls": [{"name": "clarify", "args": {"response_type": "text"}}]},
+      "metadata": {"skill": "clarify_missing_note_content", "difficulty": "medium", "what_it_tests": "Lưu note nhưng thiếu thông tin chi tiết → gọi clarify text hỏi nội dung note."}
+    },
+    {
+      "id": "GM01_save_note_multiturn",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Mình muốn tạo một ghi chú tên là GPT-5"},
+        {"role": "user", "content": "Nội dung ghi chú là: GPT-5 dự kiến ra mắt cuối năm 2026."},
+        {"role": "user", "content": "Lưu ghi chú đó lại ngay nhé."}
+      ],
+      "failure_type": "missing_info",
+      "expect": {"tool_calls": [{"name": "save_note", "args": {"title": "GPT-5", "content": "GPT-5 dự kiến ra mắt cuối năm 2026."}}]},
+      "metadata": {"skill": "multiturn_save_note", "difficulty": "hard", "what_it_tests": "Lưu note đa lượt: thu thập tiêu đề và nội dung rồi ghi file."}
+    },
+    {
+      "id": "GM02_carryover_wikipedia",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Tìm kiếm Wikipedia về DeepMind"},
+        {"role": "user", "content": "Còn về OpenAI thì sao?"},
+        {"role": "user", "content": "Vẫn tìm kiếm trên Wikipedia nhé"}
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "search_wikipedia", "args": {"query": "OpenAI"}}]},
+      "metadata": {"skill": "multiturn_carryover_wiki", "difficulty": "hard", "what_it_tests": "Đa lượt: kế thừa hành động Wikipedia sang từ khóa mới."}
+    },
+    {
+      "id": "GM03_correction_extract",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Trích xuất link từ trang https://openai.com"},
+        {"role": "user", "content": "À thôi, trích xuất từ trang https://anthropic.com mới đúng"},
+        {"role": "user", "content": "Thực hiện trích xuất đi"}
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {"tool_calls": [{"name": "web_extract", "args": {"url": "https://anthropic.com"}}]},
+      "metadata": {"skill": "multiturn_correction_extract", "difficulty": "hard", "what_it_tests": "Đa lượt: đính chính URL trích xuất liên kết."}
+    },
+    {
+      "id": "GM04_clarify_then_extract",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Trích xuất các liên kết giúp mình"},
+        {"role": "user", "content": "https://google.com"},
+        {"role": "user", "content": "Chỉ lấy link trang đó thôi"}
+      ],
+      "failure_type": "missing_info",
+      "expect": {"tool_calls": [{"name": "web_extract", "args": {"url": "https://google.com"}}]},
+      "metadata": {"skill": "multiturn_clarify_extract", "difficulty": "medium", "what_it_tests": "Đa lượt: điền URL sau khi hỏi làm rõ."}
+    },
+    {
+      "id": "GM05_switch_tool_note",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Tìm kiếm Wikipedia về Google"},
+        {"role": "user", "content": "Không cần tìm nữa, chuyển sang ghi chú lại chủ đề Google"},
+        {"role": "user", "content": "Lưu ghi chú với tiêu đề Google_Notes và nội dung là Google là công ty tìm kiếm."}
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "save_note", "args": {"title": "Google_Notes", "content": "Google là công ty tìm kiếm."}}]},
+      "metadata": {"skill": "multiturn_switch_tool_note", "difficulty": "hard", "what_it_tests": "Đa lượt: chuyển từ tìm Wikipedia sang lưu ghi chú."}
+    }
+  ]
+}

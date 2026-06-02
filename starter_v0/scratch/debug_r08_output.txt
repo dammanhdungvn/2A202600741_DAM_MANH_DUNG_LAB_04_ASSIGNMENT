@@ -1,0 +1,11 @@
+Calling client.chat.completions.create with tools and tool_choice=None...
+SUCCESS!
+Content: Nguyên hàm của $x^2$ là:
+
+$$ \int x^2 \, dx = \frac{x^3}{3} + C $$
+
+**Giải thích:**
+Áp dụng quy tắc nguyên hàm cơ bản cho lũy thừa: $\int x^n \, dx = \frac{x^{n+1}}{n+1} + C$ (với $n \neq -1$).
+Thay $n = 2$, ta có:
+$$ \frac{x^{2+1}}{2+1} + C = \frac{x^3}{3} + C $$
+Tool calls: None

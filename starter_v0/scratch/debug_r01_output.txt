@@ -1,0 +1,13 @@
+
+--- Testing with tool_choice=None ---
+SUCCESS!
+Content: 
+Tool calls: [ChatCompletionMessageFunctionToolCall(id='call_556617a1fea34c8c840d6864', function=Function(arguments='{"screenname": "sama", "limit": 1}', name='timeline'), type='function', index=0)]
+
+--- Testing with tool_choice=auto ---
+SUCCESS!
+Content: 
+Tool calls: [ChatCompletionMessageFunctionToolCall(id='call_300231a4b4ae4671a659c205', function=Function(arguments='{"screenname": "sama", "limit": 1}', name='timeline'), type='function', index=0)]
+
+--- Testing with tool_choice=required ---
+FAILED with error: Error code: 400 - {'error': {'message': '<400> InternalError.Algo.InvalidParameter: The tool_choice parameter does not support being set to required or object in thinking mode', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_parameter_error'}, 'id': 'chatcmpl-bf8555ae-2cbf-9783-89f0-ea6aeb4cfe54', 'request_id': 'bf8555ae-2cbf-9783-89f0-ea6aeb4cfe54'}
